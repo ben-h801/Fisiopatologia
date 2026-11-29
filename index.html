@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <!-- Motor KaTeX para fórmulas y símbolos fisiológicos ($...$) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+    <title>Fisiopatología BIOQ276</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+    <h1 class="titulo-malote">Fisiopatología BIOQ276</h1>
+    <h2 class="titulo-malote1">Entrenamiento clínico por mecanismos e integración</h2>
+
+    <!-- Barra de Navegación por Sistema de Evaluación -->
+    <nav class="nav" id="js-nav">
+        <div class="nav_pointer" id="js-pointer"></div>
+        <ul class="nav_list">
+            <li><a href="#vectores">Vectores</a></li>
+            <li><a href="#cascadas">Cascadas</a></li>
+            <li><a href="#casos">Casos</a></li>
+            <li><a href="#examen">Examen</a></li>
+        </ul>
+    </nav>
+
+    <!-- Mini tutorial dinámico según la pestaña activa -->
+    <div class="mode-banner" id="mode-banner" aria-live="polite"></div>
+    <!-- ==========================================
+         PESTAÑA 1: MATRICES DE VECTORES (↑ / ↔ / ↓)
+         ========================================== -->
+    <div class="container" id="vectores">
+        <div class="items">
+            <h1>1. Bases e Inflamación</h1>
+            <p>Respuesta inmune básica, inflamación aguda, estrés oxidativo y disfunción mitocondrial.</p>
+            <hr class="separador">
+            <div class="contenedor-botones">
+                <button data-modo="vectores" data-sistema="bases" data-tema="aguda">Inflamación Aguda</button>
+                <button data-modo="vectores" data-sistema="bases" data-tema="cronica">Inflamación Crónica</button>
+            </div>
+        </div>
+
+        <div class="items">
+            <h1>2. Sistema Digestivo</h1>
+            <p>Alteraciones secretoras gástricas, falla hepática e hipertensión portal, y malabsorción intestinal.</p>
+            <hr class="separador">
+            <div class="contenedor-botones">
+                <button data-modo="vectores" data-sistema="digestivo" data-tema="gastrico">Gástrico</button>
+                <button data-modo="vectores" data-sistema="digestivo" data-tema="hepatico">Hepático</button>
+                <button data-modo="vectores" data-sistema="digestivo" data-tema="intestinal">Intestinal</button>
+            </div>
+        </div>
+
+        <div class="items">
+            <h1>3. Biología del Cáncer</h1>
+            <p>Señalización tumoral, evasión inmune, microambiente y blancos de nuevas terapias.</p>
+            <hr class="separador">
+            <div class="contenedor-botones">
+                <button data-modo="vectores" data-sistema="cancer" data-tema="celula">Célula Tumoral</button>
+                <button data-modo="vectores" data-sistema="cancer" data-tema="microambiente">Microambiente</button>
+            </div>
+        </div>
+
+        <div class="items">
+            <h1>4. Cardiovascular</h1>
+            <p>HTA, enfermedad vascular, cardiopatía isquémica e insuficiencia cardíaca.</p>
+            <hr class="separador">
+            <div class="contenedor-botones">
+                <button data-modo="vectores" data-sistema="cardio" data-tema="vascular_hta">Vascular / HTA</button>
+                <button data-modo="vectores" data-sistema="cardio" data-tema="isquemica">Isquémica</button>
+                <button data-modo="vectores" data-sistema="cardio" data-tema="ic">Insuf. Cardíaca</button>
+            </div>
+        </div>
+
+        <div class="items">
+            <h1>5. Renal y Salino</h1>
+            <p>Nefropatías, IRA/IRC, balances de agua, sodio, potasio y equilibrio ácido-base.</p>
+            <hr class="separador">
+            <div class="contenedor-botones">
+                <button data-modo="vectores" data-sistema="renal" data-tema="ira_irc">IRA / IRC</button>
+                <button data-modo="vectores" data-sistema="renal" data-tema="agua_na_k">Agua, Na⁺ y K⁺</button>
+                <button data-modo="vectores" data-sistema="renal" data-tema="acido_base">Ácido-Base</button>
+            </div>
+        </div>
+
+        <div class="items">
+            <h1>6. Respiratorio</h1>
+            <p>Mecánica ventilatoria, relación V/Q, intercambio gaseoso y patologías emergentes.</p>
+            <hr class="separador">
+            <div class="contenedor-botones">
+                <button data-modo="vectores" data-sistema="respiratorio" data-tema="vq">Ventilación y V/Q</button>
+                <button data-modo="vectores" data-sistema="respiratorio" data-tema="intercambio">Intercambio / COVID</button>
+            </div>
+        </div>
+
+        <div class="items">
+            <h1>7. Endocrino</h1>
+            <p>Receptores, eje hipotálamo-hipófisis, gónadas, páncreas, tiroides, paratiroides y suprarrenal.</p>
+            <hr class="separador">
+            <div class="contenedor-botones">
+                <button data-modo="vectores" data-sistema="endocrino" data-tema="hipofisis">Hipotálamo-Hipófisis</button>
+                <button data-modo="vectores" data-sistema="endocrino" data-tema="pancreas">Páncreas</button>
+                <button data-modo="vectores" data-sistema="endocrino" data-tema="tiro_supra">Tiroides y Suprarrenal</button>
+            </div>
+        </div>
+
+        <div class="items">
+            <h1>8. Sistema Nervioso</h1>
+            <p>Trastornos motores, memoria, ánimo, conducta y bases celulares de la adicción.</p>
+            <hr class="separador">
+            <div class="contenedor-botones">
+                <button data-modo="vectores" data-sistema="nervioso" data-tema="motor_memoria">Motor y Memoria</button>
+                <button data-modo="vectores" data-sistema="nervioso" data-tema="animo_adiccion">Ánimo y Adicción</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         PESTAÑA 2: CASCADAS CAUSALES (ORDENAMIENTO)
+         ========================================== -->
+    <div class="container oculto" id="cascadas">
+        <div class="items">
+            <h1>1. Bases e Inflamación</h1>
+            <p>Secuencias de reclutamiento leucocitario, daño oxidativo e inflamación crónica.</p>
+            <hr class="separador">
+            <div class="contenedor-botones">
+                <button data-modo="cascadas" data-sistema="bases" data-tema="aguda">Inflamación Aguda</button>
+                <button data-modo="cascadas" data-sistema="bases" data-tema="cronica">Estrés Oxidativo</button>
+            </div>
+        </div>
+
+        <div class="items">
+            <h1>2. Sistema Digestivo</h1>
+            <p>Progresión de lesión mucosa, cirrosis/ascitis y alteraciones de la motilidad.</p>
+            <hr class="separador">
+            <div class="contenedor-botones">
+                <button data-modo="cascadas" data-sistema="digestivo" data-tema="gastrico">Lesión Gástrica</button>
+                <button data-modo="cascadas" data-sistema="digestivo" data-tema="hepatico">Falla Hepática</button>
+                <button data-modo="cascadas" data-sistema="digestivo" data-tema="intestinal">Intestinal</button>
+            </div>
+        </div>
+
+        <div class="items">
+            <h1>3. Biología del Cáncer</h1>
+            <p>Transformación maligna, angiogénesis, invasión y respuesta a terapias dirigidas.</p>
+            <hr class="separador">
+            <div class="contenedor-botones">
+                <button data-modo="cascadas" data-sistema="cancer" data-tema="carcinogenesis">Carcinogénesis</button>
+                <button data-modo="cascadas" data-sistema="cancer" data-tema="microambiente">Microambiente</button>
+            </div>
+        </div>
+
+        <div class="items">
+            <h1>4. Cardiovascular</h1>
+            <p>Disfunción endotelial, isquemia miocárdica y remodelado en insuficiencia cardíaca.</p>
+            <hr class="separador">
+            <div class="contenedor-botones">
+                <button data-modo="cascadas" data-sistema="cardio" data-tema="vascular_hta">HTA / Vascular</button>
+                <button data-modo="cascadas" data-sistema="cardio" data-tema="ic">Remodelado e IC</button>
+            </div>
+        </div>
+
+        <div class="items">
+            <h1>5. Renal y Salino</h1>
+            <p>Caída de VFG, progresión de IRC y compensaciones electrolíticas y ácido-base.</p>
+            <hr class="separador">
+            <div class="contenedor-botones">
+                <button data-modo="cascadas" data-sistema="renal" data-tema="ira_irc">Progresión IRA / IRC</button>
+                <button data-modo="cascadas" data-sistema="renal" data-tema="acido_base">Compensación pH</button>
+            </div>
+        </div>
+
+        <div class="items">
+            <h1>6. Respiratorio</h1>
+            <p>Hipoxemia, shunt intrapulmonar, fatiga ventilatoria y daño alveolar difuso.</p>
+            <hr class="separador">
+            <div class="contenedor-botones">
+                <button data-modo="cascadas" data-sistema="respiratorio" data-tema="vq">Desbalance V/Q</button>
+                <button data-modo="cascadas" data-sistema="respiratorio" data-tema="intercambio">Daño Alveolar</button>
+            </div>
+        </div>
+
+        <div class="items">
+            <h1>7. Endocrino</h1>
+            <p>Ruptura de asas de retroalimentación, resistencia periférica y crisis metabólicas.</p>
+            <hr class="separador">
+            <div class="contenedor-botones">
+                <button data-modo="cascadas" data-sistema="endocrino" data-tema="pancreas">Páncreas</button>
+                <button data-modo="cascadas" data-sistema="endocrino" data-tema="tiro_supra">Ejes Hormonales</button>
+            </div>
+        </div>
+
+        <div class="items">
+            <h1>8. Sistema Nervioso</h1>
+            <p>Neurodegeneración motora/cognitiva y neuroadaptación en circuitos de recompensa.</p>
+            <hr class="separador">
+            <div class="contenedor-botones">
+                <button data-modo="cascadas" data-sistema="nervioso" data-tema="motor_memoria">Motor / Memoria</button>
+                <button data-modo="cascadas" data-sistema="nervioso" data-tema="animo_adiccion">Adicción / Ánimo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         PESTAÑA 3: VIÑETAS EVOLUTIVAS EN 3 ETAPAS
+         ========================================== -->
+    <div class="container oculto" id="casos">
+        <div class="items">
+            <h1>1. Integración: Bases e Inflamación</h1>
+            <p>Casos longitudinales sin etiqueta diagnóstica: mecanismo, compensación y desenlace.</p>
+            <hr class="separador">
+            <div class="contenedor-botones">
+                <button data-modo="casos" data-sistema="bases" data-indice="0">Caso 1</button>
+                <button data-modo="casos" data-sistema="bases" data-indice="1">Caso 2</button>
+                <button data-modo="casos" data-sistema="bases" data-indice="2">Caso 3</button>
+                <button data-modo="casos" data-sistema="bases" data-indice="3">Caso 4</button>
+                <button data-modo="casos" data-sistema="bases" data-indice="4">Caso 5</button>
+            </div>
+        </div>
+
+        <div class="items">
+            <h1>2. Integración: Digestivo</h1>
+            <p>Evolución clínica de patología gástrica, hepática e intestinal.</p>
+            <hr class="separador">
+            <div class="contenedor-botones">
+                <button data-modo="casos" data-sistema="digestivo" data-indice="0">Caso 1</button>
+                <button data-modo="casos" data-sistema="digestivo" data-indice="1">Caso 2</button>
+                <button data-modo="casos" data-sistema="digestivo" data-indice="2">Caso 3</button>
+                <button data-modo="casos" data-sistema="digestivo" data-indice="3">Caso 4</button>
+                <button data-modo="casos" data-sistema="digestivo" data-indice="4">Caso 5</button>
+            </div>
+        </div>
+
+        <div class="items">
+            <h1>3. Integración: Cáncer</h1>
+            <p>Progresión tumoral, microambiente y respuesta a intervención terapéutica.</p>
+            <hr class="separador">
+            <div class="contenedor-botones">
+                <button data-modo="casos" data-sistema="cancer" data-indice="0">Caso 1</button>
+                <button data-modo="casos" data-sistema="cancer" data-indice="1">Caso 2</button>
+                <button data-modo="casos" data-sistema="cancer" data-indice="2">Caso 3</button>
+                <button data-modo="casos" data-sistema="cancer" data-indice="3">Caso 4</button>
+                <button data-modo="casos" data-sistema="cancer" data-indice="4">Caso 5</button>
+            </div>
+        </div>
+
+        <div class="items">
+            <h1>4. Integración: Cardiovascular</h1>
+            <p>Evolución hemodinámica desde injuria vascular hasta falla de bomba.</p>
+            <hr class="separador">
+            <div class="contenedor-botones">
+                <button data-modo="casos" data-sistema="cardio" data-indice="0">Caso 1</button>
+                <button data-modo="casos" data-sistema="cardio" data-indice="1">Caso 2</button>
+                <button data-modo="casos" data-sistema="cardio" data-indice="2">Caso 3</button>
+                <button data-modo="casos" data-sistema="cardio" data-indice="3">Caso 4</button>
+                <button data-modo="casos" data-sistema="cardio" data-indice="4">Caso 5</button>
+            </div>
+        </div>
+
+        <div class="items">
+            <h1>5. Integración: Renal y Salino</h1>
+            <p>Análisis evolutivo de función renal, electrolitos y gases arteriales.</p>
+            <hr class="separador">
+            <div class="contenedor-botones">
+                <button data-modo="casos" data-sistema="renal" data-indice="0">Caso 1</button>
+                <button data-modo="casos" data-sistema="renal" data-indice="1">Caso 2</button>
+                <button data-modo="casos" data-sistema="renal" data-indice="2">Caso 3</button>
+                <button data-modo="casos" data-sistema="renal" data-indice="3">Caso 4</button>
+                <button data-modo="casos" data-sistema="renal" data-indice="4">Caso 5</button>
+            </div>
+        </div>
+
+        <div class="items">
+            <h1>6. Integración: Respiratorio</h1>
+            <p>Insuficiencia respiratoria, compensación ventilatoria e impacto de oxigenoterapia.</p>
+            <hr class="separador">
+            <div class="contenedor-botones">
+                <button data-modo="casos" data-sistema="respiratorio" data-indice="0">Caso 1</button>
+                <button data-modo="casos" data-sistema="respiratorio" data-indice="1">Caso 2</button>
+                <button data-modo="casos" data-sistema="respiratorio" data-indice="2">Caso 3</button>
+                <button data-modo="casos" data-sistema="respiratorio" data-indice="3">Caso 4</button>
+                <button data-modo="casos" data-sistema="respiratorio" data-indice="4">Caso 5</button>
+            </div>
+        </div>
+
+        <div class="items">
+            <h1>7. Integración: Endocrino</h1>
+            <p>Desregulación hormonal, pruebas funcionales y descompensación aguda.</p>
+            <hr class="separador">
+            <div class="contenedor-botones">
+                <button data-modo="casos" data-sistema="endocrino" data-indice="0">Caso 1</button>
+                <button data-modo="casos" data-sistema="endocrino" data-indice="1">Caso 2</button>
+                <button data-modo="casos" data-sistema="endocrino" data-indice="2">Caso 3</button>
+                <button data-modo="casos" data-sistema="endocrino" data-indice="3">Caso 4</button>
+                <button data-modo="casos" data-sistema="endocrino" data-indice="4">Caso 5</button>
+            </div>
+        </div>
+
+        <div class="items">
+            <h1>8. Integración: Sistema Nervioso</h1>
+            <p>Correlación neurobiológica entre circuito afectado, clínica y progresión.</p>
+            <hr class="separador">
+            <div class="contenedor-botones">
+                <button data-modo="casos" data-sistema="nervioso" data-indice="0">Caso 1</button>
+                <button data-modo="casos" data-sistema="nervioso" data-indice="1">Caso 2</button>
+                <button data-modo="casos" data-sistema="nervioso" data-indice="2">Caso 3</button>
+                <button data-modo="casos" data-sistema="nervioso" data-indice="3">Caso 4</button>
+                <button data-modo="casos" data-sistema="nervioso" data-indice="4">Caso 5</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         PESTAÑA 4: EXAMEN FINAL Y SIMULACROS
+         ========================================== -->
+    <div class="container oculto" id="examen">
+        <div class="items-prueba">
+        <h1>Examen Rápido</h1>
+        <p>10 preguntas, tomando 1 al azar de cada unidad (AE1 ー AE8) más 2 cruces multisistémicos.</p>
+        <div class="boton-prueba">
+            <button class="cuadrado-examen-especial" data-especial="rapido">Modo Rápido</button>
+        </div>
+        </div>
+        <div class="items-prueba">
+            <h1>Examen Final Integrado (AE1 ー AE8)</h1>
+            <p>Examen de 36 preguntas con casos de los 8 sistemas y cruces multisistémicos.</p>
+            <div class="boton-prueba">
+                <button class="cuadrado-examen-especial" data-especial="final">Iniciar Examen</button>
+            </div>
+        </div>
+
+        <div class="items-prueba">
+            <h1>Casos Multisistémicos</h1>
+            <p>Pacientes con compromiso simultáneo de dos o más sistemas (Cardio-Renal, Endocrino-Metabólico, etc.).</p>
+            <div class="boton-prueba">
+                <button class="cuadrado-examen-especial" data-especial="multisistemico">Practicar Cruces</button>
+            </div>
+        </div>
+
+        <div class="items">
+            <h1>Solemnes</h1>
+            <p>Repaso acotado según las evaluaciones parciales del programa.</p>
+            <hr class="separador">
+            <div class="contenedor-botones">
+                <button class="cuadrado-examen-especial" data-especial="bloque1">Solemne I</button>
+                <button class="cuadrado-examen-especial" data-especial="bloque2">Solemne II</button>
+                <button class="cuadrado-examen-especial" data-especial="bloque3">Solemne III</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vista del examen (Superposición fija igual a tu proyecto anterior) -->
+    <section id="exam-view" class="hidden" aria-hidden="true">
+        <header class="exam-header">
+            <button type="button" id="back-btn" aria-label="Volver atrás">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+            </button>
+            <h2 id="exam-title">Evaluación</h2>
+        </header>
+
+        <aside id="quiz-progress-nav" class="quiz-progress-nav" aria-label="Navegación de preguntas"></aside>
+
+        <div id="questions-container"></div>
+
+        <div class="exam-actions">
+            <button type="button" id="submit-exam-btn" class="submit-btn">Entregar Evaluación</button>
+            <div id="exam-results" class="results-box hidden"></div>
+        </div>
+    </section>
+
+    <!-- Inicializador del banco global y archivos de sistemas -->
+    <script src="vectores.js"></script>
+    <script src="cascadas.js"></script>
+    <script src="casos.js"></script>
+    <script src="examen.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

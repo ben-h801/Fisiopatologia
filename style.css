@@ -1,0 +1,864 @@
+/* ==========================================
+   0. PALETA DE COLORES (CARMESÍ + DORADO)
+   ========================================== */
+:root {
+    --carmesi: #8c1428;
+    --carmesi-hover: #6e0f1f;
+    --carmesi-suave: #faecef;
+    --dorado: #d4b271;
+    --dorado-suave: #fcf8ee;
+}
+
+/* ==========================================
+   1. RESET Y CONFIGURACIÓN GLOBAL
+   ========================================== */
+html {
+    overflow-y: scroll;
+    overflow-x: hidden;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa;
+    color: #212529;
+    padding: 1em;
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.oculto,
+.hidden {
+    display: none !important;
+}
+
+.titulo-malote {
+    color: var(--dorado);
+    text-align: center;
+    font-size: clamp(1.3rem, 5.2vw, 2rem);
+    padding: 0.2em;
+    width: 100%;
+}
+
+.titulo-malote1 {
+    color: var(--dorado);
+    text-align: center;
+    font-size: clamp(0.8rem, 3.2vw, 1rem);
+    padding: 0.4em 0.25em;
+    width: 100%;
+}
+
+/* ==========================================
+   2. BARRA DE NAVEGACIÓN Y MINI TUTORIAL
+   ========================================== */
+nav {
+    text-align: center;
+    width: 480px;
+    max-width: 100%;
+    margin: 1em auto 0.75em;
+    background: var(--carmesi);
+    display: block;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+a {
+    text-decoration: none;
+    font-weight: 600;
+    font-size: clamp(0.78rem, 3vw, 0.95rem);
+    user-select: none;
+}
+
+a, a:visited, a:focus, a:active {
+    color: var(--dorado);
+}
+
+.nav {
+    position: relative;
+    padding: 0.2em;
+    border-radius: 3em;
+}
+
+.nav_pointer {
+    z-index: 1;
+    position: absolute;
+    top: 0.2em;
+    left: 0.2em;
+    height: calc(100% - 0.4em);
+    background: #f2f3f5;
+    transition: transform 0.22s ease-in-out;
+    border-radius: 3em;
+    will-change: transform;
+    backface-visibility: hidden;
+}
+
+.nav_list {
+    position: relative;
+    z-index: 2;
+    display: flex;
+}
+
+.nav_list li {
+    flex: 1;
+    text-align: center;
+}
+
+.nav_list li a {
+    display: block;
+    padding: 0.9em 0.2em;
+}
+
+/* Caja de mini tutorial bajo la barra de navegación */
+.mode-banner {
+    width: 100%;
+    max-width: 500px;
+    background: #ffffff;
+    border: 1px solid #e9ecef;
+    border-left: 4px solid var(--carmesi);
+    border-radius: 16px;
+    padding: 0.85em 1.1em;
+    margin-bottom: 1em;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.mode-banner-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--carmesi);
+    margin-bottom: 0.25em;
+}
+
+.mode-banner-text {
+    font-size: 0.85rem;
+    color: #495057;
+    line-height: 1.45;
+}
+
+/* ==========================================
+   3. TARJETAS DE SISTEMAS Y BOTONES
+   ========================================== */
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1em;
+    width: 100%;
+    padding-bottom: 2em;
+}
+
+.container .items {
+    background-color: white;
+    padding: 1.75em 2em;
+    border: 1px solid #dee2e6;
+    border-radius: 2.5em;
+    width: 100%;
+    max-width: 500px;
+}
+
+.container .items-prueba {
+    background-color: white;
+    padding: 1.5em 2em;
+    border: 1px solid #dee2e6;
+    border-radius: 2.5em;
+    width: 100%;
+    max-width: 500px;
+}
+
+.items h1,
+.items-prueba h1 {
+    color: var(--dorado);
+    text-align: center;
+    font-size: 1.15rem;
+}
+
+.container p {
+    color: #6c757d;
+    text-align: center;
+    padding: 0.5em 0.25em 0.8em;
+    font-size: 0.88rem;
+    line-height: 1.4;
+}
+
+.separador {
+    border: none;
+    height: 1px;
+    background-color: #dee2e6;
+}
+
+.contenedor-botones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55em;
+    margin-top: 1.1em;
+}
+
+.container .contenedor-botones button {
+    border-radius: 2em;
+    padding: 0.7em 1.15em;
+    min-height: 42px;
+    outline: none;
+    background: var(--carmesi);
+    color: var(--dorado);
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: transform 0.2s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.boton-prueba {
+    display: flex;
+    justify-content: center;
+    gap: 0.5em;
+}
+
+.boton-prueba button {
+    border-radius: 2em;
+    margin-top: 0.6em;
+    padding: 0 1.6em;
+    min-width: 170px;
+    height: 48px;
+    outline: none;
+    background: var(--carmesi);
+    color: var(--dorado);
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.92rem;
+    transition: transform 0.2s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.container button:hover {
+    background: var(--dorado);
+    color: #fff;
+}
+
+.container button:active {
+    transform: scale(0.96);
+}
+
+@media (max-width: 540px) {
+    body { padding: 0.85em; }
+    .container .items,
+    .container .items-prueba {
+        padding: 1.4em 1.2em;
+        border-radius: 2em;
+    }
+}
+
+/* ==========================================
+   4. VISTA DEL EXAMEN (SUPERPOSICIÓN FIJA)
+   ========================================== */
+#exam-view {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #f8f9fa;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: left;
+    overflow-y: auto;
+    overflow-x: hidden;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.exam-header {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #ffffff;
+    padding: 1rem 3rem;
+    border-bottom: 1px solid #dee2e6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+#back-btn {
+    position: absolute;
+    left: 0.75rem;
+    background: none;
+    border: none;
+    color: var(--dorado);
+    cursor: pointer;
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background-color 0.2s ease;
+}
+
+#back-btn:hover { background-color: var(--dorado-suave); }
+
+#exam-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--dorado);
+    text-align: center;
+}
+
+#questions-container,
+.exam-actions {
+    width: 100%;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#questions-container {
+    padding: 1.5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.question-card {
+    background-color: #ffffff;
+    padding: 1.25rem;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    border: 1px solid #e9ecef;
+}
+
+.badge-sistema {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--carmesi);
+    background: var(--carmesi-suave);
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.65rem;
+}
+
+.question-text {
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: #212529;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+}
+
+.vignette-box {
+    background: #f8f9fa;
+    border-left: 3px solid var(--carmesi);
+    padding: 0.85rem 1rem;
+    border-radius: 0 10px 10px 0;
+    font-size: 0.92rem;
+    color: #343a40;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+}
+
+/* ==========================================
+   5. MECÁNICA A: MATRIZ DE VECTORES (↑ / ↔ / ↓)
+   ========================================== */
+.vector-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.vector-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.65rem 0.85rem;
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 12px;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.vector-row.is-correct {
+    background: #d1e7dd;
+    border-color: #198754;
+}
+
+.vector-row.is-wrong {
+    background: #f8d7da;
+    border-color: #dc3545;
+}
+
+.vector-label {
+    font-size: 0.9rem;
+    color: #212529;
+    line-height: 1.35;
+    flex: 1;
+}
+
+.vector-controls {
+    display: flex;
+    gap: 0.35rem;
+    flex-shrink: 0;
+}
+
+.vec-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid #ced4da;
+    background: #ffffff;
+    color: #495057;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.vec-btn:hover:not(:disabled) { border-color: var(--dorado); }
+
+.vec-btn.selected {
+    background: var(--carmesi);
+    color: var(--dorado);
+    border-color: var(--carmesi);
+}
+
+.vec-btn.expected-hint {
+    outline: 2px solid #198754;
+    outline-offset: 1px;
+}
+
+/* ==========================================
+   6. MECÁNICA B: CASCADA CAUSAL (ARRASTRAR Y SOLTAR)
+   ========================================== */
+.cascade-hint {
+    font-size: 0.78rem;
+    color: #6c757d;
+    margin: -0.5rem 0 0.75rem;
+}
+
+.cascade-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    position: relative;
+}
+
+.cascade-item {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.8rem 0.75rem;
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 12px;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+    transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.cascade-item:active {
+    cursor: grabbing;
+}
+
+.cascade-item.is-dragging {
+    background: #ffffff;
+    border-color: var(--carmesi);
+    box-shadow: 0 10px 24px rgba(140, 20, 40, 0.18);
+    transform: scale(1.02);
+    z-index: 2000;
+    cursor: grabbing;
+}
+
+.cascade-placeholder {
+    border: 2px dashed var(--dorado);
+    background: var(--dorado-suave);
+    border-radius: 12px;
+}
+
+.cascade-list[data-locked="true"] .cascade-item {
+    cursor: default;
+    touch-action: auto;
+}
+
+.cascade-item.is-correct {
+    background: #d1e7dd;
+    border-color: #198754;
+}
+
+.cascade-item.is-wrong {
+    background: #f8d7da;
+    border-color: #dc3545;
+}
+
+.cascade-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--carmesi);
+    color: var(--dorado);
+    font-size: 0.82rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.cascade-text {
+    font-size: 0.88rem;
+    color: #212529;
+    line-height: 1.4;
+    flex: 1;
+}
+
+.cascade-handle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    color: var(--carmesi);
+    opacity: 0.65;
+    flex-shrink: 0;
+}
+
+.cascade-list[data-locked="true"] .cascade-handle {
+    display: none;
+}
+
+/* ==========================================
+   7. MECÁNICA C: CASOS EVOLUTIVOS EN 3 ETAPAS
+   ========================================== */
+.stage-block {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px dashed #dee2e6;
+}
+
+.stage-block.stage-locked {
+    opacity: 0.45;
+    pointer-events: none;
+    user-select: none;
+}
+
+.stage-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--carmesi);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+
+.stage-check-btn {
+    margin-top: 0.85rem;
+    padding: 0.65rem 1.2rem;
+    border-radius: 10px;
+    border: none;
+    background: var(--carmesi);
+    color: var(--dorado);
+    font-weight: 600;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.stage-check-btn:hover {
+    background: var(--carmesi-hover);
+}
+
+/* ==========================================
+   8. MECÁNICA D: EXAMEN (ACTIVE RECALL + DOBLE EJE)
+   ========================================== */
+.hypothesis-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-bottom: 0.75rem;
+}
+
+.hypothesis-input {
+    width: 100%;
+    min-height: 58px;
+    padding: 0.7rem;
+    border-radius: 10px;
+    border: 1px solid #ced4da;
+    font-family: inherit;
+    font-size: 0.88rem;
+    resize: vertical;
+}
+
+.hypothesis-input:focus {
+    outline: none;
+    border-color: var(--carmesi);
+}
+
+.reveal-btn {
+    align-self: flex-start;
+    padding: 0.6rem 1.1rem;
+    border-radius: 10px;
+    border: 1px solid var(--carmesi);
+    background: var(--carmesi);
+    color: var(--dorado);
+    font-weight: 600;
+    font-size: 0.86rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.reveal-btn:hover {
+    background: var(--carmesi-hover);
+}
+
+.options-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.option-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.8rem;
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.option-label:hover {
+    background-color: #f1f3f5;
+    border-color: #adb5bd;
+}
+
+.option-label input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.custom-radio {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #adb5bd;
+    border-radius: 50%;
+    margin-top: 2px;
+    transition: all 0.2s ease;
+}
+
+.option-text {
+    font-size: 0.92rem;
+    color: #495057;
+    line-height: 1.4;
+}
+
+.option-label:has(input[type="radio"]:checked) {
+    background-color: var(--dorado-suave);
+    border-color: var(--dorado);
+}
+
+.option-label:has(input[type="radio"]:checked) .custom-radio {
+    border-color: var(--dorado);
+    background-color: var(--dorado);
+    box-shadow: inset 0 0 0 4px var(--dorado-suave);
+}
+
+.option-label.is-correct {
+    background-color: #d1e7dd !important;
+    border-color: #198754 !important;
+    color: #0f5132;
+}
+
+.option-label.is-wrong {
+    background-color: #f8d7da !important;
+    border-color: #dc3545 !important;
+    color: #842029;
+}
+
+/* ==========================================
+   9. RETROALIMENTACIÓN EN 3 CAPAS Y RESULTADOS
+   ========================================== */
+.exam-actions {
+    padding: 0 1rem 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.submit-btn {
+    width: 100%;
+    min-height: 52px;
+    background-color: var(--dorado);
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+.submit-btn:active {
+    transform: scale(0.98);
+}
+
+.feedback-box {
+    margin-top: 1rem;
+    padding: 0.95rem 1rem;
+    border-radius: 12px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+.feedback-box.correct { background: #d1e7dd; color: #0f5132; }
+.feedback-box.incorrect { background: #f8d7da; color: #842029; }
+
+.feedback-layer { margin-top: 0.45rem; }
+
+.results-box {
+    background-color: #fff;
+    padding: 1.5rem;
+    border-radius: 16px;
+    border: 1px solid #dee2e6;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.results-box h2 { font-size: 2.3rem; margin: 0.75rem 0; }
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem;
+    margin-top: 0.9rem;
+    font-size: 0.86rem;
+}
+
+.summary-pill {
+    padding: 0.65rem 0.5rem;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+.summary-pill.ok { background: #d1e7dd; color: #0f5132; }
+.summary-pill.err { background: #f8d7da; color: #842029; }
+
+.breakdown-list {
+    margin-top: 1.1rem;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.breakdown-row { font-size: 0.85rem; }
+
+.breakdown-bar-bg {
+    height: 8px;
+    background: #e9ecef;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 4px;
+}
+
+.breakdown-bar-fill {
+    height: 100%;
+    background: var(--carmesi);
+    border-radius: 999px;
+}
+
+.result-buttons {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.4rem;
+}
+
+.action-btn {
+    flex: 1;
+    min-height: 44px;
+    border-radius: 12px;
+    font: 600 0.92rem inherit;
+    cursor: pointer;
+    border: none;
+    background-color: var(--carmesi);
+    color: var(--dorado);
+    transition: background-color 0.2s ease;
+}
+
+.action-btn:hover {
+    background-color: var(--carmesi-hover);
+}
+
+/* ==========================================
+   10. BARRA LATERAL DE PROGRESO (BARRITAS)
+   ========================================== */
+.quiz-progress-nav {
+    position: fixed;
+    top: 52%;
+    left: calc(50% - 285px);
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    z-index: 998;
+    max-height: calc(100vh - 130px);
+}
+
+.quiz-pill {
+    position: relative;
+    width: 5px;
+    height: 14px;
+    border-radius: 999px;
+    background-color: #cbd5e1;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: height 0.25s ease, background-color 0.25s ease;
+}
+
+.quiz-pill::before {
+    content: "";
+    position: absolute;
+    inset: -3px -10px;
+}
+
+.quiz-pill.answered { background-color: var(--dorado); }
+.quiz-pill.active { height: 28px; background-color: var(--carmesi); }
+.quiz-pill.is-correct { background-color: #198754 !important; }
+.quiz-pill.is-wrong { background-color: #dc3545 !important; }
+
+.quiz-progress-nav.compact { gap: 4px; }
+.quiz-progress-nav.compact .quiz-pill { height: 9px; }
+.quiz-progress-nav.compact .quiz-pill.active { height: 20px; }
+
+@media (max-width: 600px) {
+    .quiz-progress-nav { left: 6px; }
+    #questions-container,
+    .exam-actions { padding-left: 22px; }
+}
